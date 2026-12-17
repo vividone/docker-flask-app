@@ -1,0 +1,13 @@
+.git
+.gitignore
+.dockerignore
+Dockerfile*
+README.md
+screenshots/
+docs/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+*.log
