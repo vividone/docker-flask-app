@@ -1,0 +1,20 @@
+$ time docker stop flask-app-naive
+flask-app-naive
+
+real    0m10.206s
+user    0m0.019s
+sys     0m0.013s
+$ time docker stop flask-app-opt
+flask-app-opt
+
+real    0m0.248s
+user    0m0.016s
+sys     0m0.012s
+$ docker ps -a --filter name=flask-app- --format 'table {{.Names}}\t{{.Status}}'
+NAMES             STATUS
+flask-app-opt     Exited (0) Less than a second ago
+flask-app-naive   Exited (137) Less than a second ago
+$ docker run --rm --entrypoint id flask-app:naive
+uid=0(root) gid=0(root) groups=0(root)
+$ docker run --rm --entrypoint id flask-app:1.0.0
+uid=10001(appuser) gid=10001(appuser) groups=10001(appuser)

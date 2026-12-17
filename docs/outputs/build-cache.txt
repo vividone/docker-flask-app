@@ -1,0 +1,55 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.41kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 0.8s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/library/python:3.12-slim
+#4 DONE 0.4s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 153B done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 277B done
+#6 DONE 0.0s
+
+#7 [builder 1/4] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#7 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.0s done
+#7 DONE 0.0s
+
+#8 [builder 3/4] COPY requirements.txt .
+#8 CACHED
+
+#9 [builder 4/4] RUN pip wheel --no-cache-dir --wheel-dir /wheels -r requirements.txt
+#9 CACHED
+
+#10 [runtime 2/4] WORKDIR /app
+#10 CACHED
+
+#11 [builder 2/4] WORKDIR /build
+#11 CACHED
+
+#12 [runtime 3/4] RUN --mount=type=bind,from=builder,source=/wheels,target=/wheels     pip install --no-cache-dir --no-index --find-links=/wheels /wheels/*     && useradd --create-home --uid 10001 appuser
+#12 CACHED
+
+#13 [runtime 4/4] COPY --chown=appuser:appuser app/ ./app/
+#13 DONE 0.0s
+
+#14 exporting to image
+#14 exporting layers 0.1s done
+#14 exporting manifest sha256:44baf15e82a90272aab1f315e48a665171921ea7a277768d3084ab70d8dd48af 0.0s done
+#14 exporting config sha256:7941d13a032d517a389ed2b96fe754bc786357f619060cabe9f96e598ef71b55 0.0s done
+#14 exporting attestation manifest sha256:f020d97656b43a488441f67da3e362fea4c2e2f514f3098f544a3afdc3fcb9cc 0.0s done
+#14 exporting manifest list sha256:cdfe1eeb9266ce282fe61413aa751cd32e6307732f3db0db6b6f861f30aab808 0.0s done
+#14 naming to docker.io/library/flask-app:1.0.0 done
+#14 unpacking to docker.io/library/flask-app:1.0.0 0.1s done
+#14 DONE 0.2s

@@ -1,0 +1,11 @@
+$ docker run -d --name flask-app-frozen -p 8082:5000 --health-interval=3s --health-timeout=2s --health-retries=2 flask-app:1.0.0
+70375cf8ce2097a10ad487c32c030d3bb87953ce88d8e978c8e0527e2d55a9cf
+$ sleep 8 && docker ps --filter name=flask-app-frozen --format 'table {{.Names}}\t{{.Status}}'
+NAMES              STATUS
+flask-app-frozen   Up 8 seconds (healthy)
+$ docker exec flask-app-frozen python -c "import os,signal; me=os.getpid(); [os.kill(int(p),signal.SIGSTOP) for p in os.listdir('/proc') if p.isdigit() and int(p)!=me and b'gunicorn' in open(f'/proc/{p}/cmdline','rb').read()]"
+$ sleep 12 && docker ps --filter name=flask-app-frozen --format 'table {{.Names}}\t{{.Status}}'
+NAMES              STATUS
+flask-app-frozen   Up 20 seconds (unhealthy)
+$ docker inspect --format '{{range .State.Health.Log}}{{.ExitCode}} {{end}}' flask-app-frozen
+0 -1 -1

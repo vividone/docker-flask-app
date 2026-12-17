@@ -1,0 +1,29 @@
+$ time docker build -t flask-app:1.0.0 . && docker images flask-app
+[+] Building 10.1s (14/14) FINISHED                                                                      docker:default
+ => [internal] load build definition from Dockerfile                                                               0.0s
+ => => transferring dockerfile: 1.41kB                                                                             0.0s
+ => resolve image config for docker-image://docker.io/docker/dockerfile:1                                          1.8s
+ => CACHED docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdff  0.0s
+ => [internal] load metadata for docker.io/library/python:3.12-slim                                                1.0s
+ => [internal] load .dockerignore                                                                                  0.0s
+ => => transferring context: 153B                                                                                  0.0s
+ => [internal] load build context                                                                                  0.0s
+ => => transferring context: 276B                                                                                  0.0s
+ => [builder 1/4] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee78  0.0s
+ => CACHED [builder 2/4] WORKDIR /build                                                                            0.0s
+ => [builder 3/4] COPY requirements.txt .                                                                          0.0s
+ => [builder 4/4] RUN pip wheel --no-cache-dir --wheel-dir /wheels -r requirements.txt                             6.5s
+ => CACHED [runtime 2/4] WORKDIR /app                                                                              0.0s
+ => CACHED [runtime 3/4] RUN --mount=type=bind,from=builder,source=/wheels,target=/wheels     pip install --no-ca  0.0s
+ => [runtime 4/4] COPY --chown=appuser:appuser app/ ./app/                                                         0.0s
+ => exporting to image                                                                                             0.4s
+ => => naming to docker.io/library/flask-app:1.0.0                                                                 0.0s
+ => => unpacking to docker.io/library/flask-app:1.0.0                                                              0.2s
+
+real    0m10.257s
+user    0m0.267s
+sys     0m0.115s
+IMAGE             ID             DISK USAGE   CONTENT SIZE   EXTRA
+flask-app:1.0.0   6b72fd958147        187MB         45.5MB
+flask-app:naive   4b740d3b3b3f       1.65GB          424MB
+flask-app:v1      b4d2dd12b43b       1.67GB          430MB    U
