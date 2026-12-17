@@ -1,0 +1,21 @@
+$ git branch -a
+  feat/dockerfile
+  feat/flask-app
+* feat/optimize-image
+  main
+$ git log --oneline --graph --all | head -15
+* a1600f8 test: record optimization evidence (image size, cache, signals, health)
+* 5a8703b test: change template text to demonstrate layer caching
+* d10ba87 chore: add .dockerignore to shrink build context and keep secrets out
+* 63c56ee feat: multi-stage slim Dockerfile with healthcheck and non-root user
+* d738e10 chore: keep unoptimized Dockerfile as baseline
+*   3498462 merge: feat/dockerfile into main
+|\
+| * cc61c11 chore: updated Dockerfile
+| * 275e3c7 test: record port-mapping and failure-probe outputs
+| * 2d582ea test: record port-mapping and failure-probe outputs
+| * 217974a feat: add initial Dockerfile
+|/
+*   9bacf3b merge: feat/flask-app into main
+|\
+| * 18c3981 chore: pin Flask and gunicorn versions
