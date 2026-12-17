@@ -1,0 +1,34 @@
+docker run -d --name flask-dup -p 8080:5000 flask-app:v1; echo "Exit $?"
+6642f79726e6c9c0b9491d56a37c74b13ef2113abf782d363eb477b92bf71b80
+docker: Error response from daemon: failed to set up container networking: driver failed programming external connectivity on endpoint flask-dup (621d1f7e3aae86052ee30090927a11f8d03e190263d7f68eddd98ae6db5aa1dd): Bind for :::8080 failed: port is already allocated
+
+Run 'docker run --help' for more information
+Exit 125
+
+docker run -d --name flask-wrongport -p 8081:8000 flask-app:v1 && sleep 2 && curl -s --max-time 2 http://localhost:8081/health; echo "Exit $?"
+d3e6491c92e49625c916d3b851f7ceb5a66b8746e28d42fbff9f268d07f0bd9e
+Exit 56
+
+
+
+docker rm -f flask-noport flask-wrongport
+flask-wrongport
+
+
+docker run -d --name flask-app-noport flask-app:v1
+c137d691648ca9aef3960136c2ff65d6a96ef3746b4b79805dcf7882c32ba597
+thevo@volaitan:~/projects/docker-flask-app$ docker port flask-app-noport | wc -l
+0
+curl -s --max-time 2 http://localhost:5000/health; echo "Exit $?"
+Exit 7
+
+docker run -d --name flask-app-wrongport -p 8081:8000 flask-app:v1
+d924703a52e865277471b8163111b61adbda213b4c5d87f89a6907a1289b9e2b
+
+sleep 2; curl -s --max-time 2 http://localhost:8081/health; echo "Exit $?"
+Exit 56
+
+docker rm -f flask-app-noport flask-app-wrongport
+flask-app-noport
+flask-app-wrongport
+
