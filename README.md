@@ -242,7 +242,7 @@ flask-app   flask-app:v1   Up 11 seconds   0.0.0.0:8080->5000/tcp, [::]:8080->50
 ```
 ![docker run and docker ps showing the port mapping](screenshots/01-docker-ps-running.png)
 
-**In the browser, via the mapped host port:** the page shows hostname **`9bbaf6a47c97`**, the first 12 characters of the container ID above. That proves the page was served by that container through `localhost:8080`.
+**In the browser, via the mapped host port:** the page shows hostname **`9bbaf6a47c97`**, the first 12 characters of the container ID above. That proves the page was served by that container through `localhost:8080`. (This is the v1 image with the original plain-text template; the styled page from the final image is in [Task 6](#83-verification-outcome).)
 
 ![Flask app in the browser at localhost:8080](screenshots/02-browser-localhost-8080.png)
 
@@ -280,6 +280,8 @@ Exit 56
 | `-p 8081:8000` | curl **Exit 56** (connection reset) | Docker accepts on 8081 and forwards to port 8000, but Flask listens on 5000, so the connection is reset |
 
 ![no-port and wrong-port probes](screenshots/04-probe-noport-wrongport.png)
+
+Full log of all three probes, including cleanup: [`docs/outputs/port-probes.txt`](docs/outputs/port-probes.txt)
 
 ---
 
@@ -473,21 +475,27 @@ uid=10001(appuser) gid=10001(appuser) groups=10001(appuser)
 ```
 ![stop timing and user comparison](screenshots/11-signals-and-user.png)
 
-**d) Healthy container on the optimized image:**
+**d) Healthy container on the optimized image (final version, with the styled page):**
 ```text
+$ docker build -q -t flask-app:1.0.0 .
+sha256:d7e8d8bfa979fccb7aa96f1429724d57dc5d5adc4b285ed91c02be4cede5af03
 $ docker run -d --name flask-app -p 8080:5000 flask-app:1.0.0
-14f6909b90e6a3375f82dcfe8474f5e91f2b0fa8602e08b2630f70f9cc8bdf9e
+16be927d23368324cc64125a0046f48ce1c7c870f38d3cea16047e0d079212e8
 $ sleep 15 && docker ps --filter name=^flask-app$ --format 'table {{.Names}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}'
 NAMES       IMAGE             STATUS                    PORTS
 flask-app   flask-app:1.0.0   Up 15 seconds (healthy)   0.0.0.0:8080->5000/tcp, [::]:8080->5000/tcp
+$ curl -s localhost:8080/health
+{"status":"ok","version":"1.0.0"}
 $ docker logs --tail 5 flask-app
-[2026-12-17 15:14:55 +0000] [6] [INFO] Booting worker with pid: 6
-[2026-12-17 15:14:55 +0000] [7] [INFO] Booting worker with pid: 7
-127.0.0.1 - - [17/Dec/2026:15:15:00 +0000] "GET /health HTTP/1.1" 200 34 "-" "Python-urllib/3.12"
+[2026-12-17 19:30:52 +0000] [1] [INFO] Using worker: sync
+[2026-12-17 19:30:52 +0000] [7] [INFO] Booting worker with pid: 7
+[2026-12-17 19:30:52 +0000] [8] [INFO] Booting worker with pid: 8
+127.0.0.1 - - [17/Dec/2026:19:30:57 +0000] "GET /health HTTP/1.1" 200 34 "-" "Python-urllib/3.12"
+172.17.0.1 - - [17/Dec/2026:19:31:06 +0000] "GET /health HTTP/1.1" 200 34 "-" "curl/8.18.0"
 ```
-- The `127.0.0.1 ... Python-urllib/3.12` line is Docker's `HEALTHCHECK` probing from **inside** the container.
-- The logs show gunicorn workers and no dev-server warning.
-- The browser shows hostname **`14f6909b90e6`**, which matches this container's ID.
+- The `127.0.0.1 ... Python-urllib/3.12` line is Docker's `HEALTHCHECK` probing from **inside** the container. The `172.17.0.1 ... curl` line is a request from the host, arriving through the Docker bridge gateway via the mapped port.
+- The logs show a gunicorn master (pid 1, so it receives SIGTERM) and two workers, with no dev-server warning.
+- The browser shows hostname **`16be927d2336`**, which matches this container's ID.
 
 ![healthy container](screenshots/12-docker-ps-healthy.png)
 ![optimized app in the browser](screenshots/13-browser-optimized.png)
