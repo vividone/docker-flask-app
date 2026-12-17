@@ -13,3 +13,22 @@ Exit 56
 
 docker rm -f flask-noport flask-wrongport
 flask-wrongport
+
+
+docker run -d --name flask-app-noport flask-app:v1
+c137d691648ca9aef3960136c2ff65d6a96ef3746b4b79805dcf7882c32ba597
+thevo@volaitan:~/projects/docker-flask-app$ docker port flask-app-noport | wc -l
+0
+curl -s --max-time 2 http://localhost:5000/health; echo "Exit $?"
+Exit 7
+
+docker run -d --name flask-app-wrongport -p 8081:8000 flask-app:v1
+d924703a52e865277471b8163111b61adbda213b4c5d87f89a6907a1289b9e2b
+
+sleep 2; curl -s --max-time 2 http://localhost:8081/health; echo "Exit $?"
+Exit 56
+
+docker rm -f flask-app-noport flask-app-wrongport
+flask-app-noport
+flask-app-wrongport
+
