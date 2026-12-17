@@ -1,3 +1,36 @@
-{{ hostname }}, 
-{{ python_version }}, 
-{{ version }} plus {{ now }}.
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flask in Docker</title>
+  <style>
+    :root { color-scheme: dark; }
+    body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+           font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #0f172a; color: #e2e8f0; }
+    .card { background: #1e293b; padding: 2.5rem 3rem; border-radius: 12px; max-width: 560px; width: calc(100% - 2rem);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .4); box-sizing: border-box; }
+    h1 { margin: 0 0 .5rem; color: #38bdf8; font-size: 1.75rem; }
+    p { margin: 0 0 1.5rem; color: #94a3b8; }
+    table { width: 100%; border-collapse: collapse; }
+    td { padding: .55rem .6rem; border-bottom: 1px solid #334155; }
+    td:first-child { color: #94a3b8; width: 45%; }
+    code { color: #facc15; font-size: .95rem; }
+    .ok { display: inline-block; margin-top: 1.5rem; padding: .35rem .8rem; border-radius: 999px;
+          background: #14532d; color: #86efac; font-size: .85rem; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>🐳 Flask is running in Docker</h1>
+    <p>Served from inside a container through a mapped host port.</p>
+    <table>
+      <tr><td>Container hostname</td><td><code>{{ hostname }}</code></td></tr>
+      <tr><td>Python version</td><td><code>{{ python_version }}</code></td></tr>
+      <tr><td>App version</td><td><code>{{ version }}</code></td></tr>
+      <tr><td>Rendered at</td><td><code>{{ now }}</code></td></tr>
+    </table>
+    <a class="ok" href="/health">GET /health → {"status": "ok"}</a>
+  </main>
+</body>
+</html>
